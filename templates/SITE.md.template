@@ -1,0 +1,47 @@
+<!-- SITE.md — Page map for {{SITE_NAME}}
+     Instructions:
+     - Add rows to the table below for every page in the site.
+     - Remove any pre-filled rows that don't apply.
+     - "Route" should match the file path in src/pages/ (e.g. /pricing → src/pages/pricing.tsx).
+     - "Key Sections" is a comma-separated list of section component names.
+     - "Primary CTA" is the main action the page asks the user to take.
+     - Keep this file updated as pages are added, renamed, or removed.
+     - The build phase (Phase 4) reads this file to know what to assemble.
+-->
+
+# SITE.md — {{SITE_NAME}}
+
+**Primary Domain:** {{PRIMARY_DOMAIN}}
+**Framework:** {{FRAMEWORK}}
+**Deployment Target:** {{DEPLOYMENT_TARGET}}
+
+---
+
+## Page Map
+
+| Page | Route | Purpose | Key Sections | Primary CTA |
+|------|-------|---------|--------------|-------------|
+| Home | `/` | Main landing — capture attention and convert | Hero, SocialProof, Features, HowItWorks, Testimonials, Pricing, FinalCTA | {{PRIMARY_CTA}} |
+| Features / Services | `/features` | Deep-dive on product capabilities or service offering | FeaturesHero, FeatureGrid, FeatureDetail, ComparisonTable, CTA | Start free trial |
+| Pricing | `/pricing` | Convert consideration-stage visitors | PricingHero, PricingTable, FAQ, Guarantee, CTA | Get started |
+| About | `/about` | Build trust — team, mission, story | AboutHero, Mission, Team, Timeline, PressMentions | Contact us |
+| Contact | `/contact` | Capture leads or support requests | ContactHero, ContactForm, Map, FAQ | Send message |
+
+---
+
+## Shared Layout
+
+| Element | Component | Notes |
+|---------|-----------|-------|
+| Navigation | `components/layout/Nav.tsx` | {{NAV_NOTES}} |
+| Footer | `components/layout/Footer.tsx` | {{FOOTER_NOTES}} |
+| Cookie banner | `components/layout/CookieBanner.tsx` | If required by region |
+| Announcement bar | `components/layout/AnnouncementBar.tsx` | Optional — remove if unused |
+
+---
+
+## Route Notes
+
+{{ROUTE_NOTES}}
+
+*(Any special routing logic, dynamic routes, or catch-all pages go here)*

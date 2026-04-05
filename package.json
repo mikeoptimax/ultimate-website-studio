@@ -1,0 +1,18 @@
+{
+  "name": "ultimate-website-studio",
+  "version": "1.0.0",
+  "description": "Full-service website design, build, and SEO studio — brand discovery to deployed React site in one skill",
+  "author": "mikeoptimax",
+  "license": "MIT",
+  "skills": {
+    "website-studio": {
+      "description": "Complete website design, build, copy, SEO and QA workflow. Brand discovery → design system → components → AI media → build → copy → SEO → performance → QA.",
+      "path": "skills/website-studio"
+    }
+  },
+  "keywords": ["claude", "skills", "website", "design", "seo", "stitch", "shadcn", "react"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mikeoptimax/ultimate-website-studio"
+  }
+}

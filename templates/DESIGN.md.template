@@ -1,0 +1,157 @@
+# DESIGN.md — {{PROJECT_NAME}}
+
+> Creative concept carried from PROJECT.md: **{{CREATIVE_CONCEPT}}**
+> Every design decision below must reinforce this concept.
+
+---
+
+## Typography
+
+### Font Stack
+
+| Role | Font | CDN / Import | Weights | Usage |
+|------|------|-------------|---------|-------|
+| Display | {{DISPLAY_FONT}} | `{{DISPLAY_CDN_LINK}}` | {{DISPLAY_WEIGHTS}} | Hero headlines, pull quotes |
+| Heading | {{HEADING_FONT}} | `{{HEADING_CDN_LINK}}` | {{HEADING_WEIGHTS}} | H1–H3, section titles |
+| Body | {{BODY_FONT}} | `{{BODY_CDN_LINK}}` | {{BODY_WEIGHTS}} | Paragraphs, captions, UI text |
+| Mono | {{MONO_FONT}} | `{{MONO_CDN_LINK}}` | {{MONO_WEIGHTS}} | Code blocks, technical labels |
+
+### Type Scale
+
+| Token | rem | px equiv | Line Height | Usage |
+|-------|-----|----------|-------------|-------|
+| `--text-xs` | 0.75rem | 12px | 1.5 | Labels, badges, legal |
+| `--text-sm` | 0.875rem | 14px | 1.5 | Captions, helper text |
+| `--text-base` | 1rem | 16px | 1.6 | Body copy |
+| `--text-lg` | 1.125rem | 18px | 1.5 | Lead paragraphs |
+| `--text-xl` | 1.25rem | 20px | 1.4 | Subheadings, card titles |
+| `--text-2xl` | 1.5rem | 24px | 1.3 | H3 |
+| `--text-3xl` | 1.875rem | 30px | 1.2 | H2 |
+| `--text-4xl` | 2.25rem | 36px | 1.15 | H1 (mobile) |
+| `--text-5xl` | 3rem | 48px | 1.1 | H1 (desktop) |
+| `--text-6xl` | 3.75rem | 60px | 1.05 | Hero display (desktop) |
+
+---
+
+## Colour Palette
+
+### CSS Custom Properties
+
+| Token | Hex | Usage |
+|-------|-----|-------|
+| `--color-primary` | `{{PRIMARY_HEX}}` | Primary buttons, key highlights, links |
+| `--color-primary-hover` | `{{PRIMARY_HOVER_HEX}}` | Primary button hover state |
+| `--color-secondary` | `{{SECONDARY_HEX}}` | Secondary buttons, accents |
+| `--color-accent` | `{{ACCENT_HEX}}` | Badges, tags, decorative highlights |
+| `--color-surface` | `{{SURFACE_HEX}}` | Card backgrounds, modals, popovers |
+| `--color-background` | `{{BACKGROUND_HEX}}` | Page background |
+| `--color-text` | `{{TEXT_HEX}}` | Primary body text |
+| `--color-muted` | `{{MUTED_HEX}}` | Secondary text, placeholders, disabled |
+| `--color-border` | `{{BORDER_HEX}}` | Dividers, input borders, card borders |
+
+### Dark Mode Overrides
+
+```css
+[data-theme="dark"] {
+  --color-background: {{DARK_BACKGROUND_HEX}};
+  --color-surface: {{DARK_SURFACE_HEX}};
+  --color-text: {{DARK_TEXT_HEX}};
+  --color-muted: {{DARK_MUTED_HEX}};
+  --color-border: {{DARK_BORDER_HEX}};
+}
+```
+
+---
+
+## Spacing Scale
+
+> Base grid: 4px. All spacing tokens are multiples of 4px.
+
+| Token | Value | px equiv |
+|-------|-------|----------|
+| `--space-1` | 0.25rem | 4px |
+| `--space-2` | 0.5rem | 8px |
+| `--space-3` | 0.75rem | 12px |
+| `--space-4` | 1rem | 16px |
+| `--space-5` | 1.25rem | 20px |
+| `--space-6` | 1.5rem | 24px |
+| `--space-8` | 2rem | 32px |
+| `--space-10` | 2.5rem | 40px |
+| `--space-12` | 3rem | 48px |
+| `--space-16` | 4rem | 64px |
+| `--space-20` | 5rem | 80px |
+
+---
+
+## Border Radius Tokens
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--radius-sm` | 4px | Tags, badges, small inputs |
+| `--radius-md` | 8px | Buttons, inputs, cards |
+| `--radius-lg` | 16px | Large cards, modals |
+| `--radius-full` | 9999px | Pills, avatar circles |
+
+---
+
+## Shadow Tokens
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--shadow-sm` | `0 1px 3px rgba(0,0,0,0.08)` | Subtle card lift |
+| `--shadow-md` | `0 4px 16px rgba(0,0,0,0.12)` | Dropdown menus, tooltips |
+| `--shadow-lg` | `0 12px 40px rgba(0,0,0,0.18)` | Modals, feature callout cards |
+| `--shadow-glow` | `0 0 32px {{GLOW_COLOR}}` | Primary CTA button, hero focal point |
+
+---
+
+## Animation Tokens
+
+| Token | Value | Usage |
+|-------|-------|-------|
+| `--duration-fast` | 150ms | Micro-interactions (hover, focus) |
+| `--duration-base` | 300ms | Standard transitions |
+| `--duration-slow` | 600ms | Section entrances, large reveals |
+| `--ease-default` | `cubic-bezier(0.4, 0, 0.2, 1)` | General purpose |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Bouncy / playful reveals |
+
+---
+
+## Component Rules
+
+### Buttons
+
+| Variant | Background | Text | Border | Hover |
+|---------|-----------|------|--------|-------|
+| Primary | `--color-primary` | white | none | `--color-primary-hover` + `--shadow-glow` |
+| Secondary | transparent | `--color-primary` | 1.5px `--color-primary` | `--color-primary` bg at 8% opacity |
+| Ghost | transparent | `--color-text` | none | `--color-border` bg |
+| Destructive | `#ef4444` | white | none | `#dc2626` |
+
+Padding: `--space-3` vertical, `--space-6` horizontal. Border radius: `--radius-md`. Font: body font, medium weight.
+
+### Cards
+
+- Background: `--color-surface`
+- Border: 1px solid `--color-border`
+- Border radius: `--radius-lg`
+- Shadow: `--shadow-sm` default, `--shadow-md` on hover
+- Padding: `--space-6`
+- Transition: `box-shadow var(--duration-base) var(--ease-default)`
+
+### Inputs
+
+- Background: `--color-background`
+- Border: 1.5px solid `--color-border`
+- Border radius: `--radius-md`
+- Padding: `--space-3` `--space-4`
+- Focus ring: 2px solid `--color-primary` at 40% opacity, offset 2px
+- Placeholder: `--color-muted`
+
+### Navigation
+
+- Sticky: yes
+- Background: `--color-background` at 90% opacity, `backdrop-filter: blur(12px)`
+- Border bottom: 1px solid `--color-border`
+- Height: 64px desktop, 56px mobile
+- Logo: left-aligned. Links: centre or right. CTA button: far right.

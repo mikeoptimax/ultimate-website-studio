@@ -1,0 +1,77 @@
+<!-- IMAGES.md — AI Media Index for {{PROJECT_NAME}}
+     Instructions:
+     - Every AI-generated image or video used in the site must have a row here.
+     - "Prompt" is the exact prompt sent to the image/video model — copy it verbatim.
+     - "Model Used" — e.g. Flux Pro, Midjourney 6, DALL·E 3, Runway Gen-3, Kling 1.5.
+     - "Asset Path" — relative path from project root, e.g. public/images/hero.webp.
+     - "Status" — one of: PENDING | GENERATED | APPROVED | REPLACED.
+     - Phase 3 (AI Media) populates this file. QA (Phase 8) sets final APPROVED status.
+     - Keep prompts here so assets can be regenerated if source files are lost.
+-->
+
+# IMAGES.md — {{PROJECT_NAME}}
+
+---
+
+## Static Images
+
+### Hero
+
+| Section | Page | Prompt | Model Used | Asset Path | Status |
+|---------|------|--------|------------|------------|--------|
+| Hero background | Home | {{HERO_IMAGE_PROMPT}} | {{HERO_MODEL}} | `public/images/hero.webp` | PENDING |
+| Hero foreground / product shot | Home | {{HERO_PRODUCT_PROMPT}} | {{HERO_PRODUCT_MODEL}} | `public/images/hero-product.webp` | PENDING |
+
+### Features
+
+| Section | Page | Prompt | Model Used | Asset Path | Status |
+|---------|------|--------|------------|------------|--------|
+| Feature 1 illustration | Features | {{FEATURE_1_PROMPT}} | {{FEATURE_1_MODEL}} | `public/images/feature-1.webp` | PENDING |
+| Feature 2 illustration | Features | {{FEATURE_2_PROMPT}} | {{FEATURE_2_MODEL}} | `public/images/feature-2.webp` | PENDING |
+| Feature 3 illustration | Features | {{FEATURE_3_PROMPT}} | {{FEATURE_3_MODEL}} | `public/images/feature-3.webp` | PENDING |
+
+### About
+
+| Section | Page | Prompt | Model Used | Asset Path | Status |
+|---------|------|--------|------------|------------|--------|
+| Team / founder photo | About | {{ABOUT_IMAGE_PROMPT}} | {{ABOUT_MODEL}} | `public/images/about.webp` | PENDING |
+| Mission / story image | About | {{MISSION_IMAGE_PROMPT}} | {{MISSION_MODEL}} | `public/images/mission.webp` | PENDING |
+
+### Testimonials
+
+| Section | Page | Prompt | Model Used | Asset Path | Status |
+|---------|------|--------|------------|------------|--------|
+| Testimonial avatar 1 | Home | {{AVATAR_1_PROMPT}} | {{AVATAR_1_MODEL}} | `public/images/avatar-1.webp` | PENDING |
+| Testimonial avatar 2 | Home | {{AVATAR_2_PROMPT}} | {{AVATAR_2_MODEL}} | `public/images/avatar-2.webp` | PENDING |
+| Testimonial avatar 3 | Home | {{AVATAR_3_PROMPT}} | {{AVATAR_3_MODEL}} | `public/images/avatar-3.webp` | PENDING |
+
+### Footer / CTA
+
+| Section | Page | Prompt | Model Used | Asset Path | Status |
+|---------|------|--------|------------|------------|--------|
+| CTA section background | All | {{CTA_BG_PROMPT}} | {{CTA_BG_MODEL}} | `public/images/cta-bg.webp` | PENDING |
+
+---
+
+## Video
+
+| Asset | Page | Prompt | Duration | Model Used | Output URL / Path | Status |
+|-------|------|--------|----------|------------|-------------------|--------|
+| Hero background video | Home | {{VIDEO_HERO_PROMPT}} | {{VIDEO_DURATION}}s | {{VIDEO_MODEL}} | `public/video/hero.mp4` | PENDING |
+
+---
+
+## Brand Image Guidelines
+
+{{BRAND_IMAGE_NOTES}}
+
+*(Any constraints on photography style, illustration style, colour grading, or subjects to avoid)*
+
+---
+
+## Generation Notes
+
+- All images exported as `.webp` at 2x resolution, then optimised with `sharp` during Phase 7.
+- Video encoded as `.mp4` (H.264) with a `.webm` fallback.
+- Avatar images: square crop, 400×400px minimum.
+- Hero images: 2560×1440px at source, cropped per breakpoint via `srcset`.
